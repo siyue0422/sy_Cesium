@@ -1,0 +1,6 @@
+interface:
+  display_name: "Pixso MCP"
+  short_description: "Pixso 设计稿转多应用 React/Less 页面"
+  default_prompt: "Use $pixso-mcp 基于 Pixso MCP 还原当前设计稿，并落到目标 apps/<app>/src 页面与资源目录。"
+policy:
+  allow_implicit_invocation: true

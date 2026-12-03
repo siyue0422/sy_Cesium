@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Style"
+  short_description: "多应用 apps 与 shared 的 Less/CSS 视觉规范"
+  default_prompt: "Use $web-style 仅处理 apps/<app>/src 页面 Less/CSS、class、布局视觉、Antd 主题样式或 packages/shared/styles 公共样式，不处理 JS/TS/TSX 逻辑。"
+policy:
+  allow_implicit_invocation: true
