@@ -1,5 +1,9 @@
 # GIS 肆月 · sy_Cesium
 
+[![stars](https://img.shields.io/github/stars/siyue0422/sy_Cesium?style=social)](https://github.com/siyue0422/sy_Cesium/stargazers)
+[![forks](https://img.shields.io/github/forks/siyue0422/sy_Cesium?style=social)](https://github.com/siyue0422/sy_Cesium/network/members)
+[![watchers](https://img.shields.io/github/watchers/siyue0422/sy_Cesium?style=social)](https://github.com/siyue0422/sy_Cesium/watchers)
+
 > 基于 React、TypeScript 和 Vite 搭建的 GIS 项目。目前保留首页框架，后续内容将在此基础上逐步完善。
 
 仓库地址：<https://github.com/siyue0422/sy_Cesium>
