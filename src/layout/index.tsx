@@ -7,7 +7,7 @@ import {
   SearchOutlined,
   StarOutlined,
 } from '@ant-design/icons';
-import { measurementCases } from './measurementCases';
+import { measurementCases } from './data/measurementCases';
 import './index.less';
 
 function Layout() {

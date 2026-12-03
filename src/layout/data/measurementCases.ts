@@ -1,8 +1,8 @@
-import areaImage from '../assets/measure/area.webp';
-import bearingImage from '../assets/measure/bearing.webp';
-import distanceImage from '../assets/measure/distance.webp';
-import heightImage from '../assets/measure/height.webp';
-import triangleImage from '../assets/measure/triangle.webp';
+import areaImage from '../../assets/measure/area.webp';
+import bearingImage from '../../assets/measure/bearing.webp';
+import distanceImage from '../../assets/measure/distance.webp';
+import heightImage from '../../assets/measure/height.webp';
+import triangleImage from '../../assets/measure/triangle.webp';
 
 export interface MeasurementCase {
   id: string;
