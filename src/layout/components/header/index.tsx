@@ -8,7 +8,9 @@ function Header() {
         <div className="header-brand-mark">
           <span aria-hidden="true">月</span>
         </div>
-        <h1 className="header-brand-name">GIS 肆月</h1>
+        <p className="header-brand-name" role="heading" aria-level={1}>
+          GIS 肆月
+        </p>
       </div>
       <nav className="header-right" aria-label="顶部导航">
         <a
