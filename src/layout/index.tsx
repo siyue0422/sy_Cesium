@@ -1,7 +1,9 @@
 import Header from './components/header';
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AimOutlined,
+  CheckCircleFilled,
   ClockCircleOutlined,
   RightOutlined,
   SearchOutlined,
@@ -11,18 +13,14 @@ import { measurementCases } from './data/measurementCases';
 import './index.less';
 
 function Layout() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
-  const [sortBy, setSortBy] = useState<'default' | 'name'>('default');
-
   const visibleCases = useMemo(() => {
     const keyword = searchTerm.trim().toLocaleLowerCase();
-    const filtered = measurementCases.filter((item) =>
+    return measurementCases.filter((item) =>
       `${item.title} ${item.description}`.toLocaleLowerCase().includes(keyword),
     );
-    return sortBy === 'name'
-      ? [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'))
-      : filtered;
-  }, [searchTerm, sortBy]);
+  }, [searchTerm]);
 
   return (
     <div className="main-layout">
@@ -81,24 +79,30 @@ function Layout() {
                   aria-label="搜索空间测量内容"
                 />
               </label>
-              <select
-                className="sort-select"
-                value={sortBy}
-                onChange={(event) =>
-                  setSortBy(event.target.value as 'default' | 'name')
-                }
-                aria-label="排序方式"
-              >
-                <option value="default">默认顺序</option>
-                <option value="name">名称排序</option>
-              </select>
             </div>
           </div>
 
           {visibleCases.length ? (
             <div className="demo-grid">
               {visibleCases.map((item) => (
-                <article className="demo-card" key={item.id}>
+                <article
+                  className="demo-card"
+                  key={item.id}
+                  role={item.path ? 'link' : undefined}
+                  tabIndex={item.path ? 0 : undefined}
+                  onClick={() => {
+                    if (item.path) navigate(item.path);
+                  }}
+                  onKeyDown={(event) => {
+                    if (
+                      item.path &&
+                      (event.key === 'Enter' || event.key === ' ')
+                    ) {
+                      event.preventDefault();
+                      navigate(item.path);
+                    }
+                  }}
+                >
                   <div className="thumbnail">
                     <div className="thumbnail-flip">
                       <div className="thumbnail-face thumbnail-front">
@@ -115,7 +119,7 @@ function Layout() {
                         <p className="back-description">{item.description}</p>
                         <span className="thumbnail-cue">
                           <ClockCircleOutlined />
-                          演示待接入
+                          {item.path ? '进入演示' : '演示待接入'}
                         </span>
                       </div>
                     </div>
@@ -125,9 +129,20 @@ function Layout() {
                       {item.title}
                     </p>
                     <div className="card-footer">
-                      <span className="card-status">
-                        <ClockCircleOutlined />
-                        待接入
+                      <span
+                        className={`card-status${item.completedAt ? ' completed' : ''}`}
+                      >
+                        {item.completedAt ? (
+                          <>
+                            <CheckCircleFilled />
+                            完成时间 {item.completedAt}
+                          </>
+                        ) : (
+                          <>
+                            <ClockCircleOutlined />
+                            待接入
+                          </>
+                        )}
                       </span>
                     </div>
                   </div>

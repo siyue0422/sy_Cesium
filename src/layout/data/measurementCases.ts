@@ -9,6 +9,8 @@ export interface MeasurementCase {
   title: string;
   description: string;
   image: string;
+  path?: string;
+  completedAt?: string;
 }
 
 export const measurementCases: MeasurementCase[] = [
@@ -18,6 +20,8 @@ export const measurementCases: MeasurementCase[] = [
     description:
       '空间/地表/投影面积量测，含地形与三维模型，实时显示填充面与重心结果',
     image: areaImage,
+    path: '/measurement/area',
+    completedAt: '2026-12-04',
   },
   {
     id: 'bearing',
